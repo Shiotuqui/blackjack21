@@ -1,0 +1,12 @@
+# Docs
+
+Research for a future blackjack game used to experiment with blackjack techniques.
+
+- [`deck-of-cards-api.md`](./deck-of-cards-api.md) — full reference for the
+  [Deck of Cards API](https://deckofcardsapi.com/): endpoints, card codes, responses, errors and quirks.
+- [`blackjack-integration-notes.md`](./blackjack-integration-notes.md) — how the API maps onto
+  blackjack, its limitations for strategy simulations, and a recommended architecture.
+
+**TL;DR:** free, no key, CORS-enabled, great for interactive play and card images. Don't use its
+piles with multi-deck shoes, and don't use it for bulk simulations — use a local shoe with the
+same card format for that.
