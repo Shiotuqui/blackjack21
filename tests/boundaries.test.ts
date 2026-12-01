@@ -41,4 +41,20 @@ describe('module boundaries', () => {
     for (const f of files(SRC).filter((x) => !x.includes('/ui/') && !/App\.tsx|main\.tsx/.test(x)))
       for (const spec of imports(f)) expect(spec).not.toMatch(/(^|\/)ui\//);
   });
+  it('the browser bundle never imports functions code or server SDKs', () => {
+    for (const f of files(SRC))
+      for (const spec of imports(f)) {
+        expect(spec, `${f} imports ${spec}`).not.toMatch(/^(@anthropic-ai\/sdk|@netlify\/|yaml$)/);
+        expect(spec, `${f} imports ${spec}`).not.toMatch(/(^|\/)netlify\//);
+      }
+  });
+  it('functions never import the app UI', () => {
+    const FN = resolve(__dirname, '../netlify/functions');
+    const fnFiles = (dir: string): string[] =>
+      readdirSync(dir).flatMap((f) => {
+        const p = join(dir, f);
+        return statSync(p).isDirectory() ? fnFiles(p) : /\.m?ts$/.test(f) ? [p] : [];
+      });
+    for (const f of fnFiles(FN)) for (const spec of imports(f)) expect(spec, `${f} imports ${spec}`).not.toMatch(/(^|\/)(src|ui)\//);
+  });
 });

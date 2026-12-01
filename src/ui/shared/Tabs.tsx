@@ -1,9 +1,10 @@
 import type { KeyboardEvent } from 'react';
 
-export type TabId = 'table' | 'simulate';
+export type TabId = 'table' | 'simulate' | 'agents';
 const TABS: { id: TabId; label: string }[] = [
   { id: 'table', label: 'Play' },
   { id: 'simulate', label: 'Simulate' },
+  { id: 'agents', label: 'Agents' },
 ];
 
 /** Segmented control (shadcn Tabs pattern): arrow keys move between tabs. */
@@ -30,7 +31,7 @@ export function Tabs({ value, onChange }: { value: TabId; onChange: (t: TabId) =
             aria-controls={`panel-${t.id}`}
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(t.id)}
-            className={`h-9 rounded-full px-4 text-sm font-medium transition-colors duration-[180ms] ${
+            className={`h-9 rounded-full px-3 text-sm sm:px-4 font-medium transition-colors duration-[180ms] ${
               active ? 'bg-white/20 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35)]' : 'text-white/72 hover:text-white'
             }`}
           >

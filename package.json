@@ -5,18 +5,25 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "build:agents": "node scripts/build-agents.mjs",
+    "prebuild": "npm run build:agents",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "pretest": "npm run build:agents",
     "test": "vitest run",
+    "pretypecheck": "npm run build:agents",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@netlify/blobs": "^11.1.12",
     "lucide-react": "^1.85.0",
     "motion": "^14.14.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@netlify/functions": "^6.1.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
@@ -25,6 +32,7 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
   }
 }

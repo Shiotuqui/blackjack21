@@ -31,6 +31,7 @@ For each one: scope **Functions**, tick **Contains secret values**.
 | `GITHUB_REPO` | no | default `Shiotuqui/blackjack21` |
 | `GITHUB_BRANCH` | no | default `main` |
 | `AGENTS_MODEL` | no | default `claude-opus-5-5` |
+| `AGENTS_MAX_RUN_TOKENS` | no | per-run token guard, default 4,000,000 |
 
 Then **Deploys → Trigger deploy → Deploy site**. Env var changes only apply after a new deploy.
 
@@ -56,11 +57,22 @@ Then **Deploys → Trigger deploy → Deploy site**. Env var changes only apply 
 - **Rollback:** Netlify → **Deploys** → pick the previous good deploy → **Publish deploy**
   (instant), and/or `git revert <commit>` on `main` to undo it in the code.
 
-## 7. Troubleshooting
+## 7. How it works (Kai)
+- `npm run build` → `prebuild` → `scripts/build-agents.mjs` bundles `.claude/agents/*.md` + skills +
+  knowledge into `netlify/functions/_generated/agents.json` (gitignored).
+- `POST /api/agents/run` stores the run in Netlify Blobs (`agent-runs`) and starts
+  `agent-worker-background` (≤ 15 min); the page polls `/api/agents/run-status` every 1.5 s.
+- `POST /api/agents/commit` uses the Git Data API (non-force ref update). If a staged file changed on
+  the branch after the agent read it, the commit is refused (409) — ask the agent again.
+- Limits per run: 30 model turns per agent, 8 delegations, token guard, ≈14 min wall clock.
+- Local: `npx netlify-cli dev` (Vite + functions + local Blobs). Plain `npm run dev` has no `/api`.
+
+## 8. Troubleshooting
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
 | "Agents console not configured" (HTTP 503) | Required env vars missing, or no deploy since adding them | Check step 4 names/scope (Functions), then Trigger deploy |
 | HTTP 401 | Wrong password | Re-enter `AGENTS_PASSWORD` exactly (case-sensitive) |
 | Commit fails with 403 / 404 | Token lacks access to the repo or Contents write, or expired | Regenerate token per step 3, update `GITHUB_TOKEN`, redeploy; check `GITHUB_REPO`/`GITHUB_BRANCH` |
+| Commit refused (409) | `main` changed those files after the agent read them | Send the request again so the agent works on the new version |
 | Run stuck on "running" | Background worker failed or timed out | Netlify → **Logs → Functions → agent-worker-background**; check API key, spend limit, plan support |

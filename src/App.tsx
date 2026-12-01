@@ -7,6 +7,7 @@ import { FirstRunNotice } from './ui/shared/FirstRunNotice';
 import { type TabId, Tabs } from './ui/shared/Tabs';
 import { Toaster } from './ui/shared/Toaster';
 import { useReducedMotionPref } from './ui/shared/useReducedMotionPref';
+import { AgentsScreen } from './ui/agents/AgentsScreen';
 import { SimScreen } from './ui/sim/SimScreen';
 import { TableScreen } from './ui/table/TableScreen';
 import { MotionConfig } from 'motion/react';
@@ -35,6 +36,9 @@ export default function App() {
         </div>
         <div id="panel-simulate" role="tabpanel" aria-labelledby="tab-simulate" hidden={tab !== 'simulate'}>
           <SimScreen />
+        </div>
+        <div id="panel-agents" role="tabpanel" aria-labelledby="tab-agents" hidden={tab !== 'agents'}>
+          <AgentsScreen active={tab === 'agents'} />
         </div>
         <Disclaimer className={tab === 'table' ? 'mb-40 lg:mb-0' : ''} />
       </main>

@@ -1,10 +1,19 @@
-# Netlify config for Blackjack21 (owned by Nova). Static Vite SPA, no functions.
+# Netlify config for Blackjack21 (owned by Nova). Static Vite SPA + agents console Functions (netlify/functions).
 [build]
   command = "npm run build"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Agents console API (docs/deploy/agents-console.md). `npm run build` runs `prebuild`, which writes
+# netlify/functions/_generated/agents.json before Netlify bundles the functions (the JSON is imported,
+# so esbuild inlines it — no included_files needed).
+# Routes: /api/agents/* come from each function's `config.path`; Netlify matches function paths before
+# the [[redirects]] below, so the SPA fallback does not swallow them. /.netlify/* is never redirected.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
 
 # SPA fallback: existing files (assets, index.html) are served first; anything else gets index.html.
 [[redirects]]
@@ -17,6 +26,12 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# API responses (functions also send no-store themselves).
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store"
 
 # index.html must always be revalidated so new deploys are picked up immediately.
 [[headers]]
