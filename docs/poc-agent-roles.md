@@ -1,6 +1,8 @@
 # Blackjack POC — Agent Roles & Skills
 
-> Status: **documentation only** — these agents and skills are not built yet.
+> Status: **built** — 11 agents in `.claude/agents/`, 76 skills in `.claude/skills/`, knowledge
+> folders in `agents/<agent-id>/knowledge/`. Starting Claude Code in this repo runs Ace (orchestrator).
+> See [`agents-guide.md`](./agents-guide.md) for how to talk to them.
 > Last updated 2026-12-01 (v2: added UI Designer and UX Designer; moved the stack to React +
 > Tailwind so the UI libraries the designers will use fit in).
 
@@ -34,19 +36,19 @@ The user talks to **one agent, the Orchestrator**, which delegates to the others
 
 ## Roster
 
-| # | Agent | One-line job | POC? |
+| # | Agent (name) | One-line job | POC? |
 | --- | --- | --- | --- |
-| 1 | Orchestrator | Your single point of contact; plans and delegates | ✅ |
-| 2 | Meta Agent | Builds and tunes the other agents and skills | ✅ |
-| 3 | Product Owner | Business scope, acceptance criteria, success metrics | ✅ |
-| 4 | Blackjack Expert | Rules, strategy, counting, reference numbers | ✅ |
-| 5 | **UX Designer** | Customer journey, experience, micro-interactions | ✅ new |
-| 6 | **UI Designer** | Glassmorphic visual design and component system | ✅ new |
-| 7 | Architect | Simple, Netlify-friendly React structure | ✅ |
-| 8 | Game Developer | Builds the engine, API client, UI and simulator | ✅ |
-| 9 | QA / Test Engineer | Proves rules, hints, UI behavior and accessibility | ✅ |
-| 10 | Netlify Deployment Expert | Gets it live on Netlify and keeps it there | ✅ |
-| 11 | Data / Simulation Analyst | Compares techniques with statistics | later |
+| 1 | Orchestrator (Ace) | Your single point of contact; plans and delegates | ✅ |
+| 2 | Meta Agent (Joker) | Builds and tunes the other agents and skills | ✅ |
+| 3 | Product Owner (Paige) | Business scope, acceptance criteria, success metrics | ✅ |
+| 4 | Blackjack Expert (Sal) | Rules, strategy, counting, reference numbers | ✅ |
+| 5 | **UX Designer** (Juno) | Customer journey, experience, micro-interactions | ✅ new |
+| 6 | **UI Designer** (Iris) | Glassmorphic visual design and component system | ✅ new |
+| 7 | Architect (Atlas) | Simple, Netlify-friendly React structure | ✅ |
+| 8 | Game Developer (Kai) | Builds the engine, API client, UI and simulator | ✅ |
+| 9 | QA / Test Engineer (Quinn) | Proves rules, hints, UI behavior and accessibility | ✅ |
+| 10 | Netlify Deployment Expert (Nova) | Gets it live on Netlify and keeps it there | ✅ |
+| 11 | Data / Simulation Analyst (Sigma) | Compares techniques with statistics | later |
 
 ---
 
