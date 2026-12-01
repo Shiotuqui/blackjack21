@@ -6,7 +6,7 @@
   --color-accent: #f5c451; --color-accent-hover: #f8d27a; --color-accent-ink: #1c1606;
   --color-win: #34d399; --color-lose: #f87171; --color-push: #cbd5e1; --color-blackjack: #f5c451;
   --color-badge-win: #0f4433; --color-badge-lose: #3a2f2a; --color-badge-push: #304543; --color-badge-blackjack: #394123;
-  --color-chip-5: #e5e7eb; --color-chip-25: #10b981; --color-chip-100: #1f2937; --color-chip-500: #7c3aed;
+  --color-chip-5: #e5e7eb; --color-chip-10: #2563eb; --color-chip-25: #10b981; --color-chip-100: #1f2937; --color-chip-500: #7c3aed;
   --color-text-secondary: rgb(255 255 255 / 0.72); --color-text-tertiary: rgb(255 255 255 / 0.56);
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
   --text-xs: 13px; --text-sm: 15px; --text-md: 17px; --text-lg: 22px; --text-xl: 28px; --text-2xl: 34px;

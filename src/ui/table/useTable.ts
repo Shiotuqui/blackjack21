@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'r
 import { type Action, allowedActions, dealBlockReason } from '../../engine/actions';
 import { type Card, cardName } from '../../engine/cards';
 import { handValue } from '../../engine/hand';
-import { type GameEvent, type RoundState, type UiEvent, initialRound, reduce } from '../../engine/round';
+import { type GameEvent, type RoundState, type UiEvent, reduce } from '../../engine/round';
 import { DEFAULT_RULES } from '../../engine/rules';
 import { ApiShoe } from '../../shoe/apiShoe';
 import { LocalShoe } from '../../shoe/localShoe';
@@ -12,6 +12,7 @@ import { INITIAL_COUNT, applyEvents, snapshot } from '../../strategy/count';
 import type { CountSnapshot, CountState, Recommendation } from '../../strategy/types';
 import { KEYS, load, save } from '../../lib/storage';
 import { DELAY_MS } from '../../styles/motion';
+import { persistBankroll, restoreRound } from './persistence';
 import { toast } from '../shared/toast';
 
 export const RULES = DEFAULT_RULES;
@@ -76,7 +77,7 @@ function describe(events: readonly UiEvent[], round: RoundState): string {
 
 export function useTable() {
   const [st, dispatch] = useReducer(tableReducer, undefined, () => ({
-    round: initialRound(load(KEYS.bankroll, RULES.startingBankroll, isNum)),
+    round: restoreRound(RULES.startingBankroll),
     count: INITIAL_COUNT,
   }));
   const { round, count } = st;
@@ -206,8 +207,9 @@ export function useTable() {
   useEffect(() => {
     const text = describe(round.events, round);
     if (text) setLive(text);
-    if (round.phase === 'roundOver') save(KEYS.bankroll, round.bankroll);
   }, [round]);
+  // Persist on every bankroll change (stakes are deducted when placed) so a reload mid-round forfeits it.
+  useEffect(() => { persistBankroll(round.bankroll); }, [round.bankroll]);
   useEffect(() => { save(KEYS.bet, bet); }, [bet]);
 
   // ---- dealer turn pacing (controller owns timing, see ADR 0004) ------------------------------
@@ -285,7 +287,6 @@ export function useTable() {
 
   const resetBankroll = useCallback(() => {
     dispatch({ kind: 'game', e: { type: 'RESET_BANKROLL', amount: RULES.startingBankroll } });
-    save(KEYS.bankroll, RULES.startingBankroll);
     setBetRaw(0);
     setLive('Bankroll reset to 1,000 play chips.');
   }, []);

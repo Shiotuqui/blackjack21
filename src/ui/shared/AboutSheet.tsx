@@ -63,7 +63,7 @@ export function AboutSheet({ open, onClose, reducedMotion, setReducedMotion }: {
               </section>
               <section>
                 <h3 className="font-semibold text-white">Keyboard</h3>
-                <p>H hit · S stand · D double · P split · Enter deal · ? hint · C count panel · 1–4 chips</p>
+                <p>H hit · S stand · D double · P split · Enter deal · ? hint · C count panel · 1–5 chips</p>
               </section>
               <section>
                 <h3 className="font-semibold text-white">Cards</h3>

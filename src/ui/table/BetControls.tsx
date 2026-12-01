@@ -2,9 +2,10 @@ import { motion } from 'motion/react';
 import { RotateCcw } from 'lucide-react';
 import { DUR } from '../../styles/motion';
 
-const CHIPS = [5, 25, 100, 500] as const;
+const CHIPS = [5, 10, 25, 100, 500] as const;
 const CHIP_CLS: Record<number, string> = {
   5: 'bg-chip-5 text-felt-950',
+  10: 'bg-chip-10 text-white',
   25: 'bg-chip-25 text-white',
   100: 'bg-chip-100 text-white',
   500: 'bg-chip-500 text-white',

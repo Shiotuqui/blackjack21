@@ -14,7 +14,7 @@ import { PlayerHands } from './PlayerHands';
 import { useTable } from './useTable';
 
 const fmt = new Intl.NumberFormat('en-US');
-const CHIP_KEYS: Record<string, number> = { '1': 5, '2': 25, '3': 100, '4': 500 };
+const CHIP_KEYS: Record<string, number> = { '1': 5, '2': 10, '3': 25, '4': 100, '5': 500 };
 
 export function TableScreen({ active, blocked }: { active: boolean; blocked: boolean }) {
   const t = useTable();
@@ -31,7 +31,7 @@ export function TableScreen({ active, blocked }: { active: boolean; blocked: boo
     if (round.phase === 'playerTurn' && active) dockRef.current?.querySelector<HTMLElement>('button[aria-disabled="false"]')?.focus({ preventScroll: true });
   }, [round.phase, active]);
 
-  // One keyboard handler: H/S/D/P/Enter/?/C and 1–4 chips; ignored while typing or when a sheet is open.
+  // One keyboard handler: H/S/D/P/Enter/?/C and 1–5 chips; ignored while typing or when a sheet is open.
   useEffect(() => {
     if (!active || blocked) return;
     const onKey = (e: KeyboardEvent) => {

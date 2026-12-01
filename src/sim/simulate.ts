@@ -1,6 +1,6 @@
 import { allowedActions } from '../engine/actions';
 import type { Card } from '../engine/cards';
-import { handValue } from '../engine/hand';
+import { handValue, isBlackjack } from '../engine/hand';
 import { type GameEvent, type RoundState, initialRound, reduce } from '../engine/round';
 import type { HouseRules } from '../engine/rules';
 import { LocalShoe } from '../shoe/localShoe';
@@ -32,6 +32,7 @@ export interface SimResult {
   wins: number;
   pushes: number;
   losses: number;
+  /** Player naturals dealt (incl. BJ vs dealer BJ pushes) — compare to Sal's 4.75% frequency. */
   blackjacks: number;
 }
 export type SimRequest = { type: 'run'; configs: SimConfig[] };
@@ -99,9 +100,9 @@ export function runSimulation(c: SimConfig, onProgress?: (done: number) => void)
     handsPlayed += results.length;
     totalInitialBet += bet;
     totalWagered += s.hands.reduce((a, h) => a + h.bet, 0) + s.insuranceBet;
+    if (s.hands.length === 1 && isBlackjack(s.hands[0]!)) blackjacks++;
     for (const x of results) {
-      if (x.outcome === 'blackjack') { blackjacks++; wins++; }
-      else if (x.outcome === 'win') wins++;
+      if (x.outcome === 'blackjack' || x.outcome === 'win') wins++;
       else if (x.outcome === 'push') pushes++;
       else losses++;
     }
