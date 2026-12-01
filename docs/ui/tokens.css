@@ -61,7 +61,7 @@
   100% { transform: translate3d(-6vmax, 10vmax, 0) scale(0.92); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .app-bg::before, .app-bg::after, .app-bg .blob { animation-play-state: paused; animation: none; }
+  .app-bg::before, .app-bg::after, .app-bg .blob { animation-play-state: paused; will-change: auto; }
 }
 
 /* ---- Focus + numerals ---- */
