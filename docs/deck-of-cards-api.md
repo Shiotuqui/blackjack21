@@ -3,6 +3,8 @@
 > Researched 2026-12-01. Sources: the official docs at <https://deckofcardsapi.com/> and the
 > open-source server code at <https://github.com/crobertsbmw/deckofcards> (MIT license,
 > `deck/views.py`, `deck/models.py`, `deck/urls.py`, last commit July 2025).
+> Found via the [Vibe Coding API Directory](https://mcp-api.netlify.app/) entry "Deck of Cards API"
+> (Fun & Games · Free, no key · Beginner · build ideas: blackjack game, war card game, tarot-style picker).
 
 ## At a glance
 
