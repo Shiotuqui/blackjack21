@@ -89,7 +89,8 @@ Use a **pluggable shoe** with two implementations that share the API's card form
 
 ## Open questions for when we build
 
-- Tech stack (plain browser JS vs. a framework vs. Python CLI for simulations)?
+- ~~Tech stack?~~ Decided in [`poc-agent-roles.md`](./poc-agent-roles.md): React + TypeScript +
+  Vite + Tailwind, static on Netlify (required by the 21st.dev / React Bits UI components).
 - Which house rules to support (S17/H17, DAS, surrender, 3:2 vs 6:5, number of decks)?
 - Which techniques first: basic strategy trainer, Hi-Lo counting trainer, or a simulator
   comparing betting systems?
