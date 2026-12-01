@@ -1,0 +1,19 @@
+{
+  "default": "This is the play that loses the least over many hands.",
+  "hard_stand_vs_weak": "Dealer shows 2-6 and busts often. Stand and let them take the risk.",
+  "hard_hit_vs_strong": "Dealer shows 7 or higher and likely makes 17+. Hitting loses less here.",
+  "hard12_vs_2_3": "Vs 2 or 3 the dealer busts less often. Only a ten busts your 12, so hit.",
+  "double_9": "Dealer's 3-6 is weak. Double 9 to win more when they bust.",
+  "double_10": "10 makes 20 often. Double unless the dealer shows a 10 or Ace.",
+  "double_11": "11 is your best double: many cards give you 21 or close.",
+  "soft_double": "A soft hand can't bust on one card. Double while the dealer is weak.",
+  "soft18": "Soft 18: stand vs 2, 7, 8; double vs 3-6; hit vs 9, 10, Ace.",
+  "split_aces": "Two hands starting with an Ace beat one soft 12. Always split Aces.",
+  "split_8s": "16 is the worst hand; two hands starting at 8 do much better.",
+  "split_vs_weak": "Splitting vs a weak dealer card puts more money out when you're ahead.",
+  "never_split_10s": "20 already wins most of the time. Don't break it up.",
+  "never_split_5s": "Two 5s make 10, a great double. Two hands of 5 are weak.",
+  "no_insurance": "Insurance pays 2:1, but a ten comes less than 1 in 3 times.",
+  "stand_17plus": "Hard 17 or more: most hit cards bust you. Stand.",
+  "hit_low": "8 or less can't bust. Take a card and build your hand."
+}
