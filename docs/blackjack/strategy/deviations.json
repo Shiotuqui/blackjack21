@@ -1,0 +1,81 @@
+{
+  "rules": "6D-S17-DAS-NS",
+  "system": "Hi-Lo",
+  "trueCount": "running / (remaining/52), truncated toward zero",
+  "source": "Illustrious 18 subset (Schlesinger, Blackjack Attack); indices approximate, vary by rules/source",
+  "actionNote": "INS = take insurance; otherwise basic-strategy codes",
+  "deviations": [
+    {
+      "hand": "insurance",
+      "dealer": "A",
+      "index": 3,
+      "action": "INS",
+      "direction": ">=",
+      "basic": "no insurance"
+    },
+    {
+      "hand": "hard16",
+      "dealer": "10",
+      "index": 0,
+      "action": "S",
+      "direction": ">=",
+      "basic": "H"
+    },
+    {
+      "hand": "hard15",
+      "dealer": "10",
+      "index": 4,
+      "action": "S",
+      "direction": ">=",
+      "basic": "H"
+    },
+    {
+      "hand": "pair10",
+      "dealer": "5",
+      "index": 5,
+      "action": "P",
+      "direction": ">=",
+      "basic": "S"
+    },
+    {
+      "hand": "pair10",
+      "dealer": "6",
+      "index": 4,
+      "action": "P",
+      "direction": ">=",
+      "basic": "S"
+    },
+    {
+      "hand": "hard10",
+      "dealer": "10",
+      "index": 4,
+      "action": "D",
+      "direction": ">=",
+      "basic": "H"
+    },
+    {
+      "hand": "hard12",
+      "dealer": "3",
+      "index": 2,
+      "action": "S",
+      "direction": ">=",
+      "basic": "H"
+    },
+    {
+      "hand": "hard12",
+      "dealer": "2",
+      "index": 3,
+      "action": "S",
+      "direction": ">=",
+      "basic": "H"
+    },
+    {
+      "hand": "hard11",
+      "dealer": "A",
+      "index": 1,
+      "action": "D",
+      "direction": ">=",
+      "basic": "H"
+    }
+  ]
+}
